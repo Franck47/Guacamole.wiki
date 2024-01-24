@@ -249,5 +249,13 @@ apt install ufw
 reboot
 
 
+### see the firewall status
+ufw status
+
+#####Bloc port ssh 
+ufw deny 22
+
+
+
 
 
