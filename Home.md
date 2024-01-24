@@ -240,3 +240,14 @@ nano /etc/tomcat9/server.xml
 systemctl restart tomcat9
 
 
+###### Configure firewall
+apt update
+apt upgrade
+
+apt install ufw
+
+reboot
+
+
+
+
