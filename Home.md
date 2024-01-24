@@ -168,37 +168,37 @@ a2enmod proxy proxy_wstunnel proxy_http ssl rewrite
 
 nano /etc/apache2/sites-available/guacamole.conf
 
-<VirtualHost *:80>
-   ServerName 
-   Redirect permanent / https://guaca.it-connect.tech/
-</VirtualHost>   
+`<VirtualHost *:80>`
+   `ServerName `
+   `Redirect permanent / https://guaca.it-connect.tech/`
+`</VirtualHost>   `
 
-   DocumentRoot /var/www/html
-   <Directory "/var/www/html">
-        AuthType Basic
-        AuthName "Restricted Content"
-        AuthUserFile /etc/apache2/.htpasswd
-        Require valid-user
-    </Directory>
+   `DocumentRoot /var/www/html`
+   `<Directory "/var/www/html">`
+        `AuthType Basic`
+        `AuthName "Restricted Content"`
+        `AuthUserFile /etc/apache2/.htpasswd`
+        `Require valid-user`
+    `</Directory>`
 
-<VirtualHost *:443>
-   ServerName 
+`<VirtualHost *:443>`
+   `ServerName `
    
-   SSLEngine On
-   SSLCertificateFile /etc/letsencrypt/live//fullchain.pem
-   SSLCertificateKeyFile /etc/letsencrypt/live//privkey.pem
+   `SSLEngine On`
+   `SSLCertificateFile /etc/letsencrypt/live//fullchain.pem`
+   `SSLCertificateKeyFile /etc/letsencrypt/live//privkey.pem`
 
-   ProxyPass / http://127.0.0.1:8080/ flushpackets=on
-   ProxyPassReverse / http://127.0.0.1:8080/
+   `ProxyPass / http://127.0.0.1:8080/ flushpackets=on`
+   `ProxyPassReverse / http://127.0.0.1:8080/`
 
-   <Location /websocket-tunnel>
-      Order allow,deny
-      Allow from all
-      ProxyPass ws://127.0.0.1:8080/websocket-tunnel
-      ProxyPassReverse ws://127.0.0.1:8080/websocket-tunnel
-   </Location>
+   `<Location /websocket-tunnel>`
+      `Order allow,deny`
+      `Allow from all`
+      `ProxyPass ws://127.0.0.1:8080/websocket-tunnel`
+      `ProxyPassReverse ws://127.0.0.1:8080/websocket-tunnel`
+   `</Location>`
 
-</VirtualHost>
+`</VirtualHost>`
 
 
 
@@ -210,15 +210,15 @@ htpasswd /etc/apache2/.htpasswd admin
 
 nano /etc/tomcat9/server.xml
 
-   #  <Host name="localhost"  appBase="webapps"
-   #         unpackWARs="true" autoDeploy="true">
+`   #<Host name="localhost"  appBase="webapps"`
+   `#         unpackWARs="true" autoDeploy="true">`
 
 
-<Valve className="org.apache.catalina.valves.RemoteIpValve"
-    internalProxies="127.0.0.1"
-    remoteIpHeader="x-forwarded-for"
-    remoteIpProxiesHeader="x-forwarded-by"
-    protocolHeader="x-forwarded-proto" />
+`<Valve className="org.apache.catalina.valves.RemoteIpValve"`
+    `internalProxies="127.0.0.1"`
+    `remoteIpHeader="x-forwarded-for"`
+    `remoteIpProxiesHeader="x-forwarded-by"`
+    `protocolHeader="x-forwarded-proto" />`
 
 
 
