@@ -238,7 +238,7 @@ reboot
 ufw status
 
 #####Bloc port ssh 
-ufw deny 22
+`ufw deny 22`
 
 
 
