@@ -28,8 +28,7 @@ apt install -y build-essential \
 	libssl-dev \
 	libvorbis-dev \
 	libwebp-dev \
-	libpulse-dev \ 
-        vim
+	libpulse-dev
 
 
 
@@ -42,7 +41,6 @@ wget https://downloads.apache.org/guacamole/$VER/source/guacamole-server-$VER.ta
 cd guacamole-server-$VER
 
  
-
 mv guacamole-server-$VER /var/guacamole
 cd /var/guacamole 
 
@@ -85,26 +83,16 @@ https://downloads.apache.org/guacamole/$VER/binary/guacamole-$VER.war \
 
 ln -s /etc/guacamole/guacamole.war /var/lib/tomcat9/webapps/
 
-
-
-
-
-
 systemctl restart tomcat9 guacd
 
-
 mkdir /etc/guacamole/{extensions,lib}
-
 
 echo "GUACAMOLE_HOME=/etc/guacamole" >> /etc/default/tomcat9
 If you build Tomcat from Tomcat source, then;
 
 echo "GUACAMOLE_HOME=/etc/guacamole" >> /etc/profile.d/tomcat9.sh
 
-
-
 cat > /etc/guacamole/guacamole.properties << EOL
-
 
 guacd-hostname: 127.0.0.1
 guacd-port: 4822
@@ -117,48 +105,45 @@ ln -s /etc/guacamole /usr/share/tomcat9/.guacamole
 
 
 echo -n password | openssl md5
-
 ###Output example
-
 MD5(stdin)= 5f4dcc3b5aa765d61d8327deb882cf99
-
 
 
 vim /etc/guacamole/user-mapping.xm
 
 
 ######### Fichier de configurarion en ajouter le Mdp et la machine Linux ou Windows Client
-<user-mapping>
+    `<user-mapping>`
         
-    <!-- Per-user authentication and config information -->
+    `<!-- Per-user authentication and config information -->`
 
-    <!-- A user using md5 to hash the password
-         guacadmin user and its md5 hashed password below is used to 
-             login to Guacamole Web UI-->
-    <authorize 
-            username="guacadmin"
-            password="5f4dcc3b5aa765d61d8327deb882cf99"
-            encoding="md5">
+    `<!-- A user using md5 to hash the password`
+         `guacadmin user and its md5 hashed password below is used to `
+             `login to Guacamole Web UI-->`
+    `<authorize `
+            `username="guacadmin"`
+            `password="5f4dcc3b5aa765d61d8327deb882cf99"`
+            `encoding="md5">`
 
-        <!-- First authorized Remote connection -->
-        <connection name="Ubuntu 22">
-            <protocol>ssh</protocol>
-            <param name="hostname">192.168.58.37</param>
-            <param name="port">22</param>
-        </connection>
+        `<!-- First authorized Remote connection -->`
+        `<connection name="Ubuntu 22">`
+            `<protocol>ssh</protocol>`
+            `<param name="hostname">192.168.58.37</param>`
+            `<param name="port">22</param>`
+        `</connection>`
 
-        <!-- Second authorized remote connection -->
-        <connection name="Windows 10">
-            <protocol>rdp</protocol>
-            <param name="hostname">192.168.56.121</param>
-            <param name="port">3389</param>
-            <param name="username">kifarunix</param>
-            <param name="ignore-cert">true</param>
-        </connection>
+        `<!-- Second authorized remote connection -->`
+        `<connection name="Windows 10">`
+            `<protocol>rdp</protocol>`
+            `<param name="hostname">192.168.56.121</param>`
+            `<param name="port">3389</param>`
+            `<param name="username">kifarunix</param>`
+            `<param name="ignore-cert">true</param>`
+        `</connection>`
 
-    </authorize>
+    `</authorize>`
 
-</user-mapping>
+`</user-mapping>`
 
 ############
 
