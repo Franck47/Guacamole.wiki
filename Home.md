@@ -8,12 +8,12 @@ ss -tulpn
 
 apt update
 
-apt install -y build-essential \
-	libcairo2-dev \
-	libjpeg62-turbo-dev \
-	libpng-dev \
-	libtool-bin \
-        uuid-dev \
+`apt install -y build-essential \`
+`	libcairo2-dev \`
+`	libjpeg62-turbo-dev \`
+`	libpng-dev \`
+`	libtool-bin \`
+  `      uuid-dev \`
 	libossp-uuid-dev \
 	libavcodec-dev \
 	libavformat-dev \
