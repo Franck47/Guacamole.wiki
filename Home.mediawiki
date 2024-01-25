@@ -241,21 +241,26 @@ ufw status
 `ufw deny 22`
 
 
-#####
+#####remplacer apache par nginx
 
 apt purge apache2
 
 apt-get install nginx -y
 
 
-nano /etc/nginx/conf.d/tomcat.conf
 
+htpasswd -c  /etc/nginx/conf.d/.htpasswd admin
+#Entrez le passwd
+admin
+admin
+
+nano /etc/nginx/conf.d/tomcat.conf
 ###Ajouter les contenu suivant
- server {
+
+server {
   listen          80;
   server_name     deb12.myguest.virtualbox.org;
   root            /var/lib/tomcat9/webapps;
-
 
   location / {
         auth_basic             "Restricted";
@@ -268,6 +273,18 @@ nano /etc/nginx/conf.d/tomcat.conf
 }
 
 
+systemctl restart nginx
+
+## 
+
+systemctl stop tomcat9
+cd /var/lib/tomcat9/webapps/
+unlink guacamole.war
+mv  ROOT ROOtBAK
+cp /etc/guacamole/guacamole.war ROOT.war
+
+
+systemctl start tomcat9
 
 
 
